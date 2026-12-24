@@ -1,0 +1,45 @@
+[package]
+name = "rust-z"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Rust-Z : un clone de CPU-Z en Rust pour Windows (informations matérielles + benchmark)"
+license = "MIT"
+authors = ["Rust-Z"]
+
+[lib]
+name = "rust_z"
+path = "src/lib.rs"
+
+[[bin]]
+name = "rust-z"
+path = "src/main.rs"
+
+[[bin]]
+name = "rust-z-cli"
+path = "src/bin/cli.rs"
+
+[dependencies]
+eframe = { version = "0.38.1", default-features = false, features = ["glow", "default_fonts", "clipboard"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.101.0", features = [
+    "Win32_Foundation",
+    "Win32_System_SystemInformation",
+    "Win32_System_Power",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_System_Time",
+    "Win32_Graphics_Gdi",
+] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[profile.dev]
+opt-level = 1
