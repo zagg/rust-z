@@ -8,13 +8,13 @@
 
 ### Le clone de CPU-Z écrit en Rust pour Windows — et il ne triche pas.
 
-**Rust-Z** lit votre machine à la source : l'instruction `CPUID` du processeur, la table `SMBIOS` du firmware, le registre Windows et quelques API Win32. Zéro WMI, zéro PowerShell, zéro pilote noyau, zéro installation : **un seul exécutable de 6,7 Mo**, sept onglets à la CPU-Z, une interface soignée — et un benchmark maison qui mesure vraiment le processeur.
+**Rust-Z** lit votre machine à la source : l'instruction `CPUID` du processeur, la table `SMBIOS` du firmware, le registre Windows et quelques API Win32. Zéro WMI, zéro PowerShell, zéro pilote noyau, zéro installation : **un seul exécutable de 6,5 Mo**, sept onglets à la CPU-Z, une interface soignée — et un benchmark maison qui mesure vraiment le processeur.
 
 ![Onglet UC de Rust-Z](assets/uc.png)
 
 > Captures prises sur la machine de test : Intel Core i5-7600K, ASUS PRIME Z270-A, 4 × 8 Go Corsair DDR4-3200, NVIDIA T1000 8 Go + Intel HD Graphics 630, Windows 11 Pro 24H2.
 
-| **6,7 Mo** | **0** | **7 + 1** | **30** |
+| **6,5 Mo** | **0** | **7 + 1** | **30** |
 |---|---|---|---|
 | un seul `.exe`, aucun installateur | WMI, PowerShell, pilote noyau, dépendance à copier | onglets à la CPU-Z + compagnon console | tests unitaires qui passent (`cargo test --lib`) |
 
@@ -156,7 +156,7 @@ Mesure en build `--release` sur l'Intel Core i5-7600K à 3,80 GHz (4 cœurs / 4 
 
 | | Mono-thread | Multi-thread |
 |---|---|---|
-| Entiers (ALU) | 14,02 Gops/s — 285 pts | 51,20 Gops/s — 1 042 pts |
+| Entiers (ALU) | 14,02 Gops/s — 285 pts | 51,20 Gops/s — 1 041 pts |
 | Virgule flottante (AVX2 + FMA) | 121,62 GFLOP/s — 283 pts | 453,37 GFLOP/s — 1 054 pts |
 | Chiffrement AES-128 (AES-NI) | 6,47 GB/s — 195 pts | 23,26 GB/s — 699 pts |
 | Hachage SHA-256 (logiciel) | 242 Mo/s — 200 pts | 840 Mo/s — 694 pts |
